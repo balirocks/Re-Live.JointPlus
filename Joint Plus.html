@@ -1,0 +1,632 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Re-Live | Joint Plus</title>
+
+<style>
+
+/* GLOBAL */
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Segoe UI, Arial, sans-serif;
+color:#e6f7ff;
+line-height:1.6;
+background:linear-gradient(135deg,#050505,#0a0f1c,#021b18);
+background-size:400% 400%;
+animation:bgMove 16s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+section{
+padding:90px 20px;
+text-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h2{
+background:linear-gradient(90deg,#2b6cff,#00ffb3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+font-size:34px;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:rgba(10,15,25,0.8);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 40px rgba(0,0,0,0.7);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo img{
+height:55px;
+border:2px solid #00ffb3;
+border-radius:10px;
+box-shadow:0 0 15px #00ffb3;
+}
+
+.logo h1{
+margin:0;
+color:#2b6cff;
+}
+
+.nav-links a{
+margin-left:25px;
+text-decoration:none;
+font-weight:600;
+color:#d0e7ff;
+transition:.4s;
+position:relative;
+}
+
+.nav-links a:hover{
+color:#00ffb3;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+width:0;
+height:2px;
+background:#00ffb3;
+left:0;
+bottom:-4px;
+transition:.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* HERO */
+
+.hero{
+min-height:60vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.hero h2{
+font-size:48px;
+max-width:850px;
+}
+
+.hero p{
+max-width:700px;
+font-size:19px;
+color:#bcdfff;
+}
+
+/* FLOATING LOGO */
+
+.home-logo img{
+width:360px;
+border:2px solid #00ffb3;
+border-radius:20px;
+padding:12px;
+background:#020a12;
+box-shadow:0 0 30px rgba(0,255,179,0.4);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-14px)}
+100%{transform:translateY(0)}
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+max-width:700px;
+margin:40px auto;
+}
+
+.feature{
+background:rgba(20,30,45,0.6);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.8);
+border:1px solid rgba(0,255,179,0.2);
+transition:.4s;
+}
+
+.feature:hover{
+transform:translateY(-8px) scale(1.03);
+box-shadow:0 0 25px rgba(0,255,179,0.6);
+}
+
+/* PROBLEM SOLUTION */
+
+.problem-solution{
+background:rgba(10,20,30,0.4);
+}
+
+.ps-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:35px;
+max-width:900px;
+margin:auto;
+}
+
+.ps-box{
+background:rgba(15,25,40,0.7);
+padding:35px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.7);
+width:360px;
+border-left:4px solid #00ffb3;
+transition:.4s;
+}
+
+.ps-box:hover{
+transform:scale(1.05);
+}
+
+/* PRODUCT */
+
+.product-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+gap:60px;
+max-width:1000px;
+margin:auto;
+}
+
+.product-container img{
+width:360px;
+border:2px solid #00ffb3;
+border-radius:15px;
+box-shadow:0 0 35px rgba(0,255,179,0.5);
+transition:.5s;
+}
+
+.product-container img:hover{
+transform:scale(1.05) rotate(-1deg);
+}
+
+.product-text{
+max-width:450px;
+font-size:19px;
+color:#cceaff;
+}
+
+/* MARKET */
+
+.market{
+background:rgba(10,20,30,0.4);
+}
+
+.market-box{
+max-width:750px;
+margin:auto;
+font-size:18px;
+color:#cceaff;
+}
+
+/* TABLES */
+
+table{
+width:90%;
+max-width:1000px;
+margin:auto;
+border-collapse:collapse;
+background:rgba(15,25,40,0.8);
+box-shadow:0 10px 40px rgba(0,0,0,0.8);
+border-radius:10px;
+overflow:hidden;
+}
+
+th,td{
+padding:14px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+th{
+background:linear-gradient(90deg,#2b6cff,#00ffb3);
+color:white;
+}
+
+tr:nth-child(even){
+background:rgba(255,255,255,0.03);
+}
+
+tr:hover{
+background:rgba(0,255,179,0.08);
+}
+
+/* FOUNDER */
+
+.cofounder{
+background:rgba(10,20,30,0.4);
+}
+
+.cofounder-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+gap:40px;
+max-width:900px;
+margin:auto;
+}
+
+.cofounder img{
+width:270px;
+border:2px solid #00ffb3;
+border-radius:15px;
+box-shadow:0 0 30px rgba(0,255,179,0.5);
+}
+
+.cofounder-text{
+max-width:450px;
+font-size:18px;
+color:#cceaff;
+}
+
+/* FOOTER */
+
+footer{
+background:#010b12;
+color:#8defff;
+text-align:center;
+padding:25px;
+margin-top:40px;
+font-weight:600;
+border-top:1px solid rgba(0,255,179,0.3);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+.features{
+grid-template-columns:1fr;
+}
+
+.product-container{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+<img src="logo.png">
+<h1>RE-LIVE</h1>
+</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#product">Product</a>
+<a href="#market">Market</a>
+<a href="#competition">Competition</a>
+<a href="#founder">Founder</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h2>Helping People Recover, Move, and Survive Safely</h2>
+
+<p>
+Re-Live develops innovative recovery aids that allow injured people
+to heal while maintaining mobility and comfort.
+</p>
+
+</section>
+
+<!-- LOGO + FEATURES -->
+
+<section class="home-logo">
+
+<img src="logo.png">
+
+<div class="features">
+
+<div class="feature">
+<h3>Flexible Support</h3>
+<p>Allows safe movement while protecting injured joints.</p>
+</div>
+
+<div class="feature">
+<h3>Comfort Padding</h3>
+<p>Soft silicone prevents irritation.</p>
+</div>
+
+<div class="feature">
+<h3>Strong Structure</h3>
+<p>Metal frame ensures stability.</p>
+</div>
+
+<div class="feature">
+<h3>Faster Recovery</h3>
+<p>Controlled movement speeds healing.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROBLEM SOLUTION -->
+
+<section class="problem-solution">
+
+<h2>Problem & Solution</h2>
+
+<div class="ps-container">
+
+<div class="ps-box">
+<h3>The Problem</h3>
+<p>
+Traditional casts immobilize joints completely, causing stiffness
+and discomfort. Crutches and braces often fail to provide proper support.
+</p>
+</div>
+
+<div class="ps-box">
+<h3>Our Solution</h3>
+<p>
+Joint Plus combines metal stability with flexible silicone support,
+allowing controlled movement while protecting the joint.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCT -->
+
+<section id="product">
+
+<h2>Joint Plus</h2>
+
+<div class="product-container">
+
+<img src="jointplus.png">
+
+<div class="product-text">
+
+<p>
+Joint Plus is a next-generation orthopedic brace designed as a smarter
+alternative to traditional casts. Its hybrid design balances protection,
+comfort, and mobility.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MARKET -->
+
+<section class="market" id="market">
+
+<h2>Market Opportunity</h2>
+
+<div class="market-box">
+
+<p>
+Millions of people suffer joint injuries every year from sports,
+accidents, and age-related conditions.
+</p>
+
+<p>
+Re-Live aims to innovate within the orthopedic support market by
+offering mobility-friendly recovery devices.
+</p>
+
+</div>
+
+</section>
+
+<!-- CUSTOMER TABLE -->
+
+<section>
+
+<h2>Customer Decision Making</h2>
+
+<table>
+
+<tr>
+<th>Customer</th>
+<th>Problem</th>
+<th>Decision Factor</th>
+<th>Joint Plus Advantage</th>
+</tr>
+
+<tr>
+<td>Athletes</td>
+<td>Need fast recovery</td>
+<td>Flexibility</td>
+<td>Allows controlled movement</td>
+</tr>
+
+<tr>
+<td>Elderly</td>
+<td>Joint weakness</td>
+<td>Comfort</td>
+<td>Soft silicone padding</td>
+</tr>
+
+<tr>
+<td>Patients</td>
+<td>Restricted mobility</td>
+<td>Healing speed</td>
+<td>Supports active recovery</td>
+</tr>
+
+<tr>
+<td>Hospitals</td>
+<td>Better treatment tools</td>
+<td>Effectiveness</td>
+<td>Modern alternative to casts</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- COMPETITION -->
+
+<section id="competition">
+
+<h2>Competition Matrix</h2>
+
+<table>
+
+<tr>
+<th>Feature</th>
+<th>Cast</th>
+<th>Crutches</th>
+<th>Brace</th>
+<th>Joint Plus</th>
+</tr>
+
+<tr>
+<td>Movement</td>
+<td>No</td>
+<td>Limited</td>
+<td>Yes</td>
+<td><b>Yes</b></td>
+</tr>
+
+<tr>
+<td>Comfort</td>
+<td>Poor</td>
+<td>Arm strain</td>
+<td>Average</td>
+<td><b>High</b></td>
+</tr>
+
+<tr>
+<td>Protection</td>
+<td>Strong</td>
+<td>Low</td>
+<td>Moderate</td>
+<td><b>Strong + Flexible</b></td>
+</tr>
+
+<tr>
+<td>Innovation</td>
+<td>Old</td>
+<td>Basic</td>
+<td>Basic</td>
+<td><b>Hybrid design</b></td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- FOUNDER -->
+
+<section class="cofounder" id="founder">
+
+<div class="cofounder-container">
+
+<img src="ritwik.jpg">
+
+<div class="cofounder-text">
+
+<h2>Co-Founder</h2>
+
+<p><strong>Ritwik Bali</strong></p>
+
+<p>Student – Class X</p>
+
+<p>
+Founder of Re-Live, focused on designing innovative recovery tools
+that combine mobility, comfort, and modern medical technology.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Re-Live | Designed by Ritwik Bali
+
+</footer>
+
+<script>
+
+const sections=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const top=window.scrollY;
+const offset=sec.offsetTop-500;
+const height=sec.offsetHeight;
+
+if(top>offset && top<offset+height){
+sec.classList.add("show");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
